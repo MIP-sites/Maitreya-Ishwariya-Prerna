@@ -1,0 +1,62 @@
+/* =========================================================
+   Gallery page (gallery.php)
+   Builds on css/style.css - same colours, fonts and components.
+   ========================================================= */
+
+
+.gallery-page{background:var(--orange-10);padding:24px 0 96px}
+/* Hero has no buttons now: close the gap between the lead line and the photos */
+.page-hero .hero__inner{padding-bottom:32px}
+.gempty{text-align:center;font-weight:600;font-size:20px;padding:48px 0;margin:0}
+.visually-hidden{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+/* Album: an even grid, every photo in the same 4:3 frame */
+.ggrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gtile{animation:fade .4s ease both}
+.gtile[hidden]{display:none}
+.gtile a{position:relative;display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#e9e1d5;box-shadow:var(--shadow-sm)}
+.gtile a::after{content:"";position:absolute;inset:0;background:rgba(62,62,62,0);transition:background .3s ease}
+.gtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.gtile a:hover img,.gtile a:focus-visible img{transform:scale(1.05)}
+.gtile a:hover::after{background:rgba(62,62,62,0.12)}
+.gtile a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Full-screen viewer */
+.lightbox{border:0;padding:0;margin:auto;width:min(1100px,94vw);max-width:94vw;max-height:94vh;background:transparent;color:var(--cream);overflow:visible}
+.lightbox::backdrop{background:rgba(30,30,30,0.9)}
+.lightbox__fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lightbox__img{display:block;max-width:100%;max-height:calc(94vh - 110px);width:auto;height:auto;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.5);background:#2a2a2a}
+.lightbox__bar{display:flex;align-items:center;gap:14px;width:100%;max-width:720px}
+.lightbox__text{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.lightbox__caption{font-weight:700;font-size:20px;line-height:1.35}
+.lightbox__count{font-weight:600;font-size:15px;opacity:.75}
+.lightbox button{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--orange);color:var(--ink);font-size:22px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lightbox .lightbox__close{position:fixed;top:16px;right:16px;background:var(--cream);z-index:1}
+
+@media (max-width:900px){
+  .ggrid{grid-template-columns:repeat(3,1fr);gap:8px}
+}
+
+@media (max-width:600px){
+  .gallery-page{padding-top:16px}
+  .page-hero .hero__inner{padding-bottom:24px}
+  .ggrid{grid-template-columns:repeat(2,1fr);gap:6px}
+  .gtile a{border-radius:8px}
+  .lightbox__img{max-height:calc(94vh - 130px)}
+}
+
+/* Home page: the 9 satsang photos. Two main photos on top, then a row of 3 and a row of 4
+   (phones: the main photos full width, then 2 + 2 + 3) */
+.ggrid--home{grid-template-columns:repeat(12,1fr);gap:16px}
+.ggrid--home .gtile{grid-column:span 3}
+.ggrid--home .gtile:nth-child(-n+5){grid-column:span 4}
+.ggrid--home .gtile--main.gtile{grid-column:span 6}
+.ggrid--home .gtile--main a{aspect-ratio:3/2;border-radius:20px}
+@media (max-width:600px){
+  .ggrid--home{gap:8px}
+  .ggrid--home .gtile{grid-column:span 4}
+  .ggrid--home .gtile:nth-child(-n+6){grid-column:span 6}
+  .ggrid--home .gtile--main.gtile{grid-column:1 / -1}
+  .ggrid--home .gtile--main a{border-radius:12px}
+}

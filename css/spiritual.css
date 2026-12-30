@@ -1,0 +1,196 @@
+/* =========================================================
+   Spiritual Leaders page (spiritual.php)
+   Builds on css/style.css and css/gallery.css (photo grid and full-screen viewer).
+   ========================================================= */
+
+.page-hero .hero__inner{padding-bottom:56px}   /* this hero has buttons: keep style.css's spacing (gallery.css trims it) */
+
+/* Pillar pages: the pillar's logo beside one phrase in two lines, "... one of the pillars" + its name */
+.pillar-title{display:flex;align-items:center;gap:clamp(18px,1.9vw,26px)}
+.pillar-title__mark{flex:none;width:clamp(116px,10.5vw,140px);line-height:0;border-radius:50%;box-shadow:0 12px 26px rgba(62,62,62,.22)}
+.pillar-title__mark svg{display:block;width:100%;height:auto}
+.page-hero .pillar-title .hero__title{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:clamp(46px,4.9vw,64px);line-height:1.2}
+.pillar-title__line{font-size:clamp(21px,1.8vw,24px);line-height:1.5;font-weight:600;color:var(--orange-text);text-wrap:balance}
+@media (max-width:600px){
+  .pillar-hero .hero__cta .btn{padding-top:8px;padding-bottom:8px;line-height:1.45;text-align:center;text-wrap:balance}   /* long labels: two even lines */
+  .pillar-title{gap:16px}
+  .pillar-title__mark{width:clamp(88px,27vw,108px)}
+  .page-hero .pillar-title .hero__title{font-size:clamp(34px,10.6vw,44px);gap:3px}
+  .pillar-title__line{font-size:clamp(17px,5vw,20px);line-height:1.45}
+}
+
+/* Audio player in the hero, and the small one that follows while it plays (js/audio.js) */
+.aplayer{display:flex;align-items:center;gap:20px;width:100%;max-width:560px;padding:18px 24px 18px 18px;border-radius:28px;background:#fff;border:3px solid var(--orange);box-shadow:0 14px 32px rgba(250,156,24,.26);scroll-margin-top:24px}
+.aplayer [hidden],.amini[hidden]{display:none}
+.aplayer__play{flex:none;width:80px;height:80px;padding:0;border:0;border-radius:50%;background:var(--orange);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .2s ease,transform .2s ease}
+.aplayer__play:hover{background:#FFB03F}
+.aplayer__play .i-pause,.is-playing .aplayer__play .i-play{display:none}
+.is-playing .aplayer__play .i-pause{display:block}
+.aplayer__main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.aplayer__title{font-size:clamp(21px,2.2vw,25px);font-weight:700;line-height:1.35}
+.aplayer__row{display:flex;align-items:center;gap:14px}
+.aplayer__time{flex:none;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.aplayer audio{width:100%}
+.aplayer audio:not([controls]),.aplayer__error:empty{display:none}
+.aplayer__error{font-size:16px;font-weight:600;color:#A3261A}
+.aplayer__seek{-webkit-appearance:none;appearance:none;flex:1 1 auto;min-width:0;height:32px;margin:0;background:none;cursor:pointer}   /* tall touch area, slim line */
+.aplayer__seek::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(var(--orange),var(--orange)) 0 / var(--p,0%) 100% no-repeat,var(--menu-row)}
+.aplayer__seek::-moz-range-track{height:8px;border-radius:8px;background:var(--menu-row)}
+.aplayer__seek::-moz-range-progress{height:8px;border-radius:8px;background:var(--orange)}
+.aplayer__seek::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:50%;background:var(--ink);border:0}
+.aplayer__seek::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:0}
+.aplayer__seek:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
+.amini{position:fixed;left:50%;bottom:16px;z-index:19;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:14px;padding:8px 10px 8px 8px;border-radius:999px;background:#fff;border:2px solid var(--orange);box-shadow:0 10px 30px rgba(62,62,62,.3)}
+.amini__play{width:48px;height:48px}
+.amini__title{min-width:0;font-size:18px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amini__close{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center}
+@media (max-width:600px){
+  .aplayer{gap:14px;padding:14px 16px 14px 14px;border-radius:24px}
+  .aplayer__play:not(.amini__play){width:68px;height:68px}
+  .aplayer__row{flex-wrap:wrap;gap:0 14px}
+  .aplayer__seek{flex-basis:100%}
+}
+
+/* The letter: two pages side by side, in their own A4 shape */
+.letters{grid-template-columns:repeat(2,minmax(0,250px));gap:16px}
+.letters .gtile a{aspect-ratio:566/800;background:#fff}
+.letters .gtile a{pointer-events:none}   /* the letters are blurred on purpose and do not open; the picture files themselves are blurred */
+.letters__note{font-size:16px !important;line-height:1.6 !important;opacity:.85;margin:-10px 0 0}
+
+
+/* =========================================================
+   Meetings with saints and sages (#bhent)
+   An unhurried, editorial page: photos in two sizes (landscape / upright) set loosely on a 12-column grid,
+   the verses written straight onto the ivory paper (no cards), and plenty of empty space.
+   Each photo carries its own place as CSS variables (set in spiritual.php → mph()):
+     --c / --r   column / row on desktop      --y  how far it steps down
+     --t         a very slight tilt
+     --mc / --my column and step on phones and tablets
+   ========================================================= */
+.bhent{
+  --ivory:#FBF7EF; --sand:#F1E7D6; --umber:#4B3A28; --umber-soft:#6B5A47;
+  background:linear-gradient(180deg,var(--cream) 0,var(--ivory) 240px,var(--ivory) calc(100% - 240px),var(--cream) 100%);
+  color:var(--umber);
+  padding:clamp(72px,8vw,112px) 0 clamp(88px,9vw,136px);
+  overflow:hidden; overflow:clip;   /* soft glows and tilted photos never cause sideways scrolling */
+}
+.bhent__inner{max-width:1240px;padding-inline:clamp(20px,5.5vw,72px);position:relative;isolation:isolate}
+
+/* Intro: a quiet heading on the left, a short saffron line under it */
+.bhent__head{max-width:640px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.bhent__head .eyebrow{color:var(--orange-text)}
+.bhent__title{margin:0;font-family:'Noto Serif Devanagari','Noto Serif',Georgia,serif;font-weight:500;font-size:clamp(26px,3.1vw,38px);line-height:1.5;color:var(--umber);text-wrap:balance}
+.bhent__head::after{content:"";width:64px;height:2px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,var(--orange),rgba(250,156,24,0))}
+
+/* One "scene" = a few photos (and sometimes a verse) composed together, with calm space between scenes */
+.scene{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.6vw,36px);row-gap:clamp(24px,3vw,40px);align-items:start;margin-top:clamp(56px,6.5vw,96px)}
+.bhent__head + .scene{margin-top:clamp(40px,4.5vw,64px)}
+.scene--verse{align-items:center;margin-top:clamp(48px,5.5vw,80px)}   /* a verse sits close to the photos around it */
+
+/* Photos: soft corners, a faint warm shadow, never touching each other */
+/* Two sizes only: --w is the frame width; landscape frames are 3:2, upright ones 2:3 (so an upright frame is as tall as a landscape one is wide) */
+.mph{--w:clamp(240px,23vw,320px);width:min(100%,var(--w));justify-self:center;grid-column:var(--c,1 / -1);grid-row:var(--r,auto);margin:var(--y,0) 0 0;position:relative;z-index:0;transform:rotate(var(--t,0deg));transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.mph:hover,.mph:focus-within{transform:rotate(0deg)}   /* the photo straightens when you point at it */
+.mph--tall{--w:clamp(160px,15.4vw,213px)}
+.mph a{display:block;position:relative;isolation:isolate;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:var(--sand);box-shadow:0 22px 44px -28px rgba(75,58,40,.55),0 2px 6px rgba(75,58,40,.06)}
+.mph--tall a{aspect-ratio:2/3}
+/* the whole photo, never cropped; a soft blurred copy of it fills the rest of the frame */
+.mph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;transition:transform .9s cubic-bezier(.2,.6,.2,1)}
+.mph__fill{position:absolute;inset:-24px;z-index:-1;background:center / cover no-repeat;filter:blur(14px) saturate(.85);opacity:.6}
+.mph a:hover img{transform:scale(1.03)}
+.mph a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+/* every photo sits on a faint saffron block, set a little behind it */
+.mph::before{content:"";position:absolute;inset:0;transform:translate(clamp(12px,1.6vw,22px),clamp(12px,1.6vw,22px));border-radius:18px;background:rgba(250,156,24,.12);z-index:-1}
+
+/* Verses: written on the page itself - a saffron opening mark and a soft golden glow behind */
+.mverse{grid-column:var(--c,1 / -1);grid-row:var(--r,auto);position:relative;isolation:isolate;margin:0;padding:0;max-width:32em}
+.mverse::before{content:"";position:absolute;inset:-16% -12%;background:radial-gradient(closest-side,rgba(255,213,140,.34),rgba(255,213,140,0));z-index:-1;pointer-events:none}
+.mverse__mark{display:block;height:.42em;margin-bottom:.2em;font-family:Georgia,'Noto Serif',serif;font-size:clamp(64px,7vw,96px);line-height:.8;color:var(--orange)}
+.mverse p{margin:0;font-family:'Noto Serif Devanagari','Noto Serif',Georgia,serif;font-weight:400;font-size:clamp(19px,1.85vw,23px);line-height:1.85;color:var(--umber);text-wrap:pretty}
+.mverse p.lang-en{font-family:'Noto Serif',Georgia,serif;font-style:italic;font-size:clamp(17px,1.6vw,20px);line-height:1.75;color:var(--umber-soft)}
+.mverse--left{justify-self:end}    /* the verse block sits beside its photo, not far off at the page edge */
+.mverse--right{justify-self:start;text-align:right}
+.mverse--center{margin-inline:auto;text-align:center}
+
+/* The middle verse across a soft golden band that fades out at both ends, an upright photo on each side */
+.bhent-band{position:relative;margin-top:clamp(56px,6.5vw,96px);padding:clamp(36px,4.5vw,64px) clamp(4px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,4vw,64px)}
+.bhent-band .mph{grid-row:1;width:var(--w)}   /* a fixed size: the verse column gives way instead */
+.bhent-band .mph:first-child{grid-column:1}
+.bhent-band .mph:last-child{grid-column:3}
+.bhent-band .mverse{grid-column:2;grid-row:1;justify-self:center}
+.bhent-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(241,224,194,0) 0,rgba(241,224,194,.6) 24%,rgba(241,224,194,.6) 76%,rgba(241,224,194,0) 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent)}   /* fades top and bottom too: no hard edge */
+.bhent-band .mverse{max-width:30em}
+
+@media (prefers-reduced-motion:reduce){ .mph,.mph img{transition:none} }
+
+@media (max-width:1100px){   /* not enough room beside the verse: the two photos sit side by side under it */
+  .bhent-band{grid-template-columns:1fr 1fr;row-gap:clamp(28px,4vw,40px)}
+  .bhent-band .mverse{grid-column:1 / -1}
+  .bhent-band .mph{grid-row:2}
+  .bhent-band .mph:first-child{grid-column:1;justify-self:end}
+  .bhent-band .mph:last-child{grid-column:2;justify-self:start}
+}
+
+@media (max-width:900px){   /* tablets and phones: 6 columns, every photo gets its own small composition */
+  .scene{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:16px;row-gap:24px;grid-auto-flow:row dense}
+  .mph{grid-column:var(--mc,1 / -1);grid-row:auto;margin-top:var(--my,0)}
+  .mverse{grid-column:1 / -1;grid-row:auto;max-width:34em}
+  .mverse--left,.mverse--right{justify-self:start;text-align:left}   /* right-aligned lines are hard to read on a narrow screen */
+}
+
+@media (min-width:601px) and (max-width:900px){   /* tablets: the same two sizes, a little smaller */
+  .mph{--w:300px}
+  .mph--tall{--w:200px}
+}
+
+@media (max-width:600px){
+  .letters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .bhent{padding:56px 0 72px}
+  .bhent__inner{padding-inline:20px}
+  .scene{column-gap:12px;row-gap:18px;margin-top:44px}
+  .scene--verse{margin-top:40px}
+  .bhent__head + .scene{margin-top:32px}
+  .mph{--w:min(260px,68vw);transform:rotate(calc(var(--t,0deg) * .6))}
+  .mph--tall{--w:min(150px,38vw)}   /* vw-based on small phones, so every photo still fits its column */
+  .mph a{border-radius:10px}
+  .mph::before{transform:translate(10px,10px);border-radius:12px}
+  .mverse__mark{font-size:56px}
+  .mverse p{font-size:19px;line-height:1.8}
+  .mverse p.lang-en{font-size:17px}
+  .bhent-band{margin-top:44px;padding:28px 4px}
+}
+
+/* Coming soon card (vaidh.html) */
+.soon-note{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.soon-note__art{display:block;width:min(100%,340px);height:auto;overflow:visible}
+.soon-note__title{font-size:clamp(30px,3.2vw,40px);font-weight:700;line-height:1.3}
+.sn-glow{opacity:.16;transform-origin:120px 110px;animation:sn-glow 4s ease-in-out infinite}
+.sn-ring{opacity:.45;transform-origin:120px 110px;animation:sn-ring 60s linear infinite}
+.sn-pestle{transform-origin:128px 136px;animation:sn-pestle 2.6s ease-in-out infinite}
+.sn-leaf{transform-origin:90px 116px;animation:sn-leaf 5s ease-in-out infinite}
+.sn-leaf--2{animation-delay:-1.7s}
+.sn-leaf--3{animation-delay:-3.3s}
+@keyframes sn-glow{50%{transform:scale(1.06);opacity:.24}}
+@keyframes sn-ring{to{transform:rotate(360deg)}}
+@keyframes sn-pestle{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(4px)}}
+@keyframes sn-leaf{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@media (max-width:600px){.soon-note{gap:14px}.soon-note__art{width:240px}}
+@media (prefers-reduced-motion:reduce){.sn-glow,.sn-ring,.sn-pestle,.sn-leaf{animation:none}}
+
+/* राजनीतिज्ञ page (rajnitigya.html): the portfolio's lines, its letter and the scales */
+.raj-lines{display:flex;flex-direction:column;gap:12px;max-width:560px}
+.raj-lines p{margin:0;font-size:clamp(20px,1.7vw,23px);line-height:1.8}
+.raj-lines .raj-lines__first{font-weight:700;font-size:clamp(22px,1.95vw,26px);line-height:1.5;color:var(--orange-text)}
+.raj-art{position:relative;width:min(100%,430px);padding:0 90px 26px 0}
+.raj-art__letter{display:block;width:100%;height:auto;border-radius:10px;background:#fff;box-shadow:0 18px 40px rgba(62,62,62,.2)}
+.raj-art__scale{position:absolute;right:0;bottom:0;width:200px;height:auto;overflow:visible;filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 7px #fff)}
+.raj-beam{transform-origin:110px 48px;animation:raj-beam 6s ease-in-out infinite}
+.raj-pan{animation:raj-pan 6s ease-in-out infinite}
+.raj-pan--l{transform-origin:34px 48px}
+.raj-pan--r{transform-origin:186px 48px}
+.raj-more{align-self:flex-start;margin-top:8px}
+@keyframes raj-beam{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes raj-pan{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}   /* the pans always hang straight */
+@media (max-width:600px){.raj-art{width:270px;padding:0 56px 18px 0;margin-inline:auto}.raj-art__scale{width:134px}}
+@media (prefers-reduced-motion:reduce){.raj-beam,.raj-pan{animation:none}}

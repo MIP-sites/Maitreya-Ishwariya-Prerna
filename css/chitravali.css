@@ -1,0 +1,103 @@
+/* =========================================================
+   Chitravali (gallery.html): folders with a title and a description; an opened folder shows one
+   large photo, then rows of photos that fill the width at one height without being cropped.
+   Builds on css/style.css and css/gallery.css (full-screen viewer); opened by js/chitravali.js.
+   ========================================================= */
+
+/* ---------- Hero: three overlapping photos ---------- */
+.cv-collage{position:relative;width:100%;max-width:540px;aspect-ratio:1/.86}
+.cv-collage .portrait__ring{left:-26px;top:-30px}
+.cv-collage > span{position:absolute;overflow:hidden;border:6px solid #fff;border-radius:26px;box-shadow:0 18px 40px rgba(62,62,62,.28);background:var(--cream)}
+.cv-collage img{display:block;width:100%;height:100%;object-fit:cover}
+.cv-collage__main{left:0;right:6%;top:0;height:66%;box-shadow:18px 18px 0 var(--orange),0 22px 46px rgba(62,62,62,.3) !important}
+.cv-collage__a{left:5%;bottom:0;width:43%;height:44%;transform:rotate(-3deg)}
+.cv-collage__b{right:0;bottom:3%;width:43%;height:44%;transform:rotate(2.5deg)}
+
+/* ---------- Folders ---------- */
+.cv-pages{display:flex;flex-direction:column}
+.is-folders .cv-sec{display:none}
+.is-folders .cv-sec.is-open{display:block}
+.has-open .cv-index{order:2}   /* the open folder comes first, the others stay below it */
+.cv-index{background:var(--orange-10);border-top:3px solid var(--orange);padding:64px 0 88px}
+.cv-folders{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 36px}
+/* a last row of two sits in the centre */
+@media (min-width:1024px){
+  .cv-folders{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cv-folders > li{grid-column:span 2}
+  .cv-folders > li:nth-child(3n+1):nth-last-child(2){grid-column:2 / span 2}
+}
+.cv-folder{display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none}
+.cv-folder__photo{position:relative;display:block;aspect-ratio:4/3;margin:16px 0 20px}
+/* two more photos' edges peep out from behind, like a stack */
+.cv-folder__photo::before,.cv-folder__photo::after{content:"";position:absolute;inset:0;border-radius:24px;transform-origin:top;transition:transform .3s ease}
+.cv-folder__photo::before{background:var(--orange);opacity:.45;transform:translateY(-16px) scale(.88)}
+.cv-folder__photo::after{background:var(--orange);transform:translateY(-8px) scale(.94)}
+.cv-folder__photo img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;border:5px solid #fff;border-radius:24px;box-shadow:0 14px 32px rgba(62,62,62,.24)}
+.cv-folder__title{font-family:'Noto Serif Devanagari','Noto Serif',Georgia,serif;font-weight:600;font-size:clamp(24px,2.3vw,29px);line-height:1.5}
+.cv-folder__title::after{content:"";display:block;width:56px;height:3px;margin:8px 0 10px;border-radius:3px;background:var(--orange);transition:width .3s ease}
+.cv-folder__desc{font-size:18px;line-height:1.7}
+.cv-folder:hover .cv-folder__photo::before{transform:translateY(-24px) scale(.88)}
+.cv-folder:hover .cv-folder__photo::after{transform:translateY(-12px) scale(.94)}
+.cv-folder:hover .cv-folder__title::after,.cv-folder[aria-current] .cv-folder__title::after{width:120px}
+.cv-folder[aria-current] img{border-color:var(--orange)}
+
+/* ---------- An open folder ---------- */
+.cv-sec{padding:40px 0 80px;background:#FFF9F1;border-top:3px solid var(--orange)}
+.cv-back{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:4px 22px 4px 16px;margin-bottom:28px;border:2px solid var(--orange);border-radius:999px;background:#fff;color:var(--ink);font-size:18px;font-weight:700;text-decoration:none}
+.cv-back > [aria-hidden]{font-size:28px;line-height:1}
+.cv-lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:32px 60px;margin-bottom:44px}
+.cv-title{font-family:'Noto Serif Devanagari','Noto Serif',Georgia,serif;font-weight:600;font-size:clamp(34px,4vw,50px);line-height:1.45;outline:none}
+.cv-title::after{content:"";display:block;width:88px;height:4px;margin:12px 0 18px;border-radius:4px;background:var(--orange)}
+.cv-lead__text p{font-size:clamp(19px,1.7vw,22px);line-height:1.8}
+.cv-lead__photo{position:relative;margin:0;padding:0 20px 20px 0}
+.cv-lead__photo::before{content:"";position:absolute;left:20px;top:20px;right:0;bottom:0;border-radius:32px;background:var(--orange)}
+.cv-lead__photo a{aspect-ratio:3/2;border-radius:32px;box-shadow:0 22px 46px rgba(62,62,62,.28)}
+
+/* Rows of photos: --r is width / height, so every photo in a row gets the same height */
+.cv-grid{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.cv-tile{flex:var(--r) 1 calc(var(--r) * 218px);min-width:0}
+.cv-tile a{aspect-ratio:var(--r);border-radius:16px;box-shadow:var(--shadow-sm)}
+.cv-tile a,.cv-lead__photo a{position:relative;display:block;overflow:hidden;background:#e9e1d5}
+.cv-tile img,.cv-lead__photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cv-lead__photo img{position:absolute;inset:0}
+.cv-sec [data-open]:hover img{transform:scale(1.05)}
+.cv-sec [data-open]:focus-visible,.cv-folder:focus-visible,.cv-back:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+
+/* ---------- Shivir videos: YouTube's cover, the video plays in its place ---------- */
+.cv-videos{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px}
+.cv-video__frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 14px 32px rgba(62,62,62,.24)}
+.cv-video__frame a{display:block;height:100%}
+.cv-video__frame a:focus-visible{outline:4px solid var(--orange);outline-offset:-4px}
+.cv-video__frame img,.cv-video__frame iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.cv-video__title{margin:16px 0 0;font-size:20px;font-weight:600;line-height:1.6}
+.cv-play{position:absolute;z-index:2;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--orange);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .25s ease}
+a:hover > .cv-play,a:hover > .cv-folder__photo > .cv-play{transform:scale(1.08)}
+@media (max-width:1000px){
+  .cv-folders{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}
+}
+@media (max-width:860px){
+  .cv-lead{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .cv-collage{max-width:340px}
+  .cv-collage > span{border-width:4px;border-radius:20px}
+  .cv-collage__main{box-shadow:12px 12px 0 var(--orange),0 16px 32px rgba(62,62,62,.28) !important}
+  .cv-index{padding:36px 0 56px}
+  .cv-folders{grid-template-columns:minmax(0,1fr);gap:44px}
+  .cv-folder__photo{aspect-ratio:16/11}
+  .cv-folder__title{font-size:26px}
+  .cv-sec{padding:20px 0 48px}
+  .cv-back{margin-bottom:16px}
+  .cv-lead{gap:22px;margin-bottom:24px}
+  .cv-lead__photo{padding:0 12px 12px 0}
+  .cv-lead__photo::before{left:12px;top:12px;border-radius:24px}
+  .cv-lead__photo a{border-radius:24px}
+  .cv-videos{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:8px}
+  .cv-video__frame{border-radius:18px}
+  .cv-video__title{margin-top:12px}
+  .cv-video .cv-play{width:50px;height:50px;margin:-25px 0 0 -25px}
+  .cv-video .cv-play svg{width:24px;height:24px}
+  .cv-grid{gap:8px}
+  .cv-tile{flex-basis:calc(var(--r) * 112px)}
+  .cv-tile a{border-radius:12px}
+}

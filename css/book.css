@@ -1,0 +1,411 @@
+/* =========================================================
+   Book reading pages (jivandayini-sambuddha-vani.php, jivandayini-sutra.php, satya-sandesh.php)
+   Builds on css/style.css - same colours, fonts and components.
+   ========================================================= */
+
+:root{
+  --read-size:20px;          /* changed by the अ− / अ+ buttons */
+  --page-max:760px;
+}
+
+/* ---------- Title section ---------- */
+.book-hero .hero__inner{padding-top:28px;padding-bottom:72px}
+.book-hero__title{font-size:clamp(42px,6.4vw,78px)}
+.book-hero .hero__lead{font-size:clamp(19px,2.3vw,23px);line-height:1.8;max-width:46ch;font-weight:500}
+.book-meta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.book-meta li{background:var(--cream);border:2px solid var(--orange);border-radius:999px;padding:4px 16px;font-weight:600;font-size:17px}
+.book-meta strong{font-weight:700}
+
+/* CSS book cover */
+.book-cover{position:relative;width:min(100%,360px);aspect-ratio:3/4;margin:0 auto;transform:rotate(-3deg)}
+.book-cover__pages{position:absolute;inset:10px -12px -12px 10px;background:repeating-linear-gradient(90deg,#fff 0 3px,#eee5d6 3px 4px);border-radius:6px 18px 18px 6px;box-shadow:0 22px 46px rgba(62,62,62,0.3)}
+.book-cover__front{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:var(--cream);border:3px solid var(--orange);border-left:18px solid var(--orange);box-shadow:inset 6px 0 0 rgba(62,62,62,0.15),0 10px 26px rgba(62,62,62,0.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px 20px;text-align:center}
+.book-cover__front img{width:46%;height:auto;border-radius:12px;background:#fff}
+.book-cover__title{font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.25}
+.book-cover__author{font-weight:600;font-size:18px;color:var(--orange-text)}
+.book-cover__rule{width:60%;height:3px;border-radius:3px;background:var(--ink);opacity:.35}
+
+/* Photo cover (a book's own cover image, shown whole at its own shape) */
+.book-cover--image{aspect-ratio:512/800;width:min(100%,330px)}
+.book-cover--a4{aspect-ratio:1414/2000}   /* Jivandayini Sutra's cover is A4-shaped */
+.book-cover--vani{aspect-ratio:1253/2000}  /* Jivandayini Sambuddha Vani's cover */
+/* Satya Sandesh's cover opens the book (js/book.js): it lifts a little under the pointer */
+.book-cover--openable{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.book-cover--openable .book-cover__image{transition:transform .3s ease,box-shadow .3s ease}
+.book-cover--openable:hover .book-cover__image,.book-cover--openable:focus-visible .book-cover__image{transform:translate(-4px,-6px);box-shadow:0 18px 34px rgba(62,62,62,0.32)}
+.book-cover--openable:focus-visible{outline:3px solid var(--orange);outline-offset:6px;border-radius:12px}
+.cover-veil{position:fixed;inset:0;z-index:1000;background:var(--rm-bg);opacity:0}
+.cover-fly{position:fixed !important;z-index:1001;margin:0 !important;aspect-ratio:auto !important;max-width:none !important;transform-origin:50% 50%;pointer-events:none;animation:none !important}
+.book-cover__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px 18px 18px 6px;border-left:12px solid var(--orange);background:var(--cream);box-shadow:0 10px 26px rgba(62,62,62,0.25)}
+
+/* ---------- Reader layout ---------- */
+.reader{border-top:3px solid var(--orange);background:var(--orange-10);padding:56px 0 88px}
+.reader__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+.reader__main{min-width:0;display:flex;flex-direction:column;gap:28px;max-width:var(--page-max);width:100%;margin:0 auto}
+
+/* English mode: the book text is still in its original Hindi (includes/book.php translation_note()) */
+.reader__note{margin:0;padding:12px 18px;border-left:4px solid var(--orange);border-radius:12px;background:var(--orange-10);font-size:16px;line-height:1.55}
+
+/* Tools bar */
+.reader__bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--cream);border:2px solid var(--orange);border-radius:999px;padding:8px 10px 8px 12px;box-shadow:var(--shadow-sm)}
+.toc-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--orange);font-weight:700;font-size:17px}
+.reader__progress{flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:16px}
+.reader__track{display:block;height:6px;border-radius:6px;background:rgba(62,62,62,0.15);overflow:hidden}
+.reader__track span{display:block;height:100%;width:0;background:var(--orange);border-radius:6px;transition:width .35s ease}
+.font-tools{display:flex;gap:6px}
+.font-tools button{min-width:48px;min-height:44px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:700;font-size:17px}
+
+/* ---------- A page ---------- */
+.page{position:relative;background:#FFFDF8;border-radius:10px 26px 26px 10px;border:1px solid rgba(62,62,62,0.12);border-left:10px solid var(--orange);box-shadow:0 1px 0 #efe6d6,0 4px 0 -1px #fbf6ec,0 5px 0 0 #e6dccb,0 9px 0 -1px #fbf6ec,0 10px 0 0 #e6dccb,0 18px 36px rgba(62,62,62,0.16);padding:clamp(22px,4vw,48px) clamp(18px,4.5vw,56px) clamp(22px,3.5vw,40px);scroll-margin-top:24px}
+.page + .page{margin-top:8px}
+.page__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:22px;border-bottom:2px dashed rgba(255,127,0,0.6)}
+.page__label{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.12em;text-transform:uppercase}
+.page__label::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.page__count{font-weight:600;font-size:16px;opacity:.75}
+
+.page__intro-title{text-align:center;font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.4;margin-bottom:22px}
+
+/* Question: dark band, as in the app */
+.page__question{display:flex;gap:16px;align-items:flex-start;margin:0 0 26px;background:var(--ink);color:var(--cream);border-radius:18px;padding:20px 22px;font-weight:600;font-size:calc(var(--read-size) + 1px);line-height:1.85}
+.page__q-mark{flex:none;min-width:46px;height:46px;padding:0 15px;border-radius:999px;white-space:nowrap;background:var(--orange);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;line-height:1}
+
+/* Answer */
+.page__body{font-size:var(--read-size);line-height:2;display:flex;flex-direction:column;gap:1.1em}
+.page__body p{margin:0;overflow-wrap:anywhere}
+.answer-label{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:.12em;padding:2px 14px;border-radius:999px;background:var(--orange)}
+/* the first Hindi paragraph, and the first English one (it follows the last Hindi paragraph) */
+.page--intro .page__body p:first-child::first-letter,.page--intro .page__body p.lang-hi + p.lang-en::first-letter{font-size:1.6em;font-weight:700;color:var(--orange-text)}
+.page__ornament{display:flex;justify-content:center;margin:28px 0 6px;opacity:.9}
+
+/* Sutra pages (jivandayini-sutra.php): "~ (( N )) ~" page number and italic verse, as in the app */
+.page__sutra-no{text-align:center;font-weight:700;font-size:clamp(26px,3.4vw,34px);letter-spacing:.06em;color:var(--orange-text);margin:0 0 22px}
+.page__verse{margin:0;padding:16px 20px;border-radius:18px;background:var(--cream);border:2px dashed rgba(255,127,0,0.7);text-align:center !important;font-style:italic;color:#5a5a5a;line-height:2}
+
+/* Message pages (satya-sandesh.php): centred bold heading, as in the app */
+.page__msg-title{text-align:center;font-weight:700;font-size:clamp(24px,3.2vw,32px);line-height:1.5;margin:0 auto 26px;max-width:28ch}
+.page__msg-title::after{content:"";display:block;width:72px;height:4px;border-radius:4px;background:var(--orange);margin:14px auto 0}
+.page__msg-title:has(+ .page__msg-date){margin-bottom:12px}
+.page__msg-date{text-align:center;font-weight:600;font-size:17px;margin:0 0 24px;opacity:.8}   /* the date of the message, as in its PDF */
+.visually-hidden{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Prev / next */
+.page__nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.page__link{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:18px;border:2px solid var(--orange);background:var(--cream);min-height:64px;justify-content:center}
+.page__link--next{text-align:right;background:var(--orange)}
+.page__link-dir{font-size:15px;font-weight:600;opacity:.85}
+.page__link-title{font-weight:700;font-size:19px}
+.page__link--empty{border:0;background:none;box-shadow:none}
+
+/* ---------- Table of contents ---------- */
+.toc{color:var(--ink);font:inherit}
+.toc__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 12px;border-bottom:3px solid var(--orange)}
+.toc__title{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+.toc__title::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.toc__close{width:44px;height:44px;border-radius:50%;border:0;background:var(--orange);display:flex;align-items:center;justify-content:center;padding:0}
+.toc__list{list-style:none;margin:0;padding:8px 0 0;display:flex;flex-direction:column}
+.toc__list a{display:flex;gap:12px;align-items:flex-start;padding:10px 10px;border-radius:14px;line-height:1.5;font-size:16px;transition:background .2s ease}
+.toc__list a:hover{background:rgba(255,127,0,0.18)}
+.toc__list a[aria-current="true"]{background:var(--orange);font-weight:600}
+.toc__num{flex:0 0 34px;height:34px;border-radius:50%;border:2px solid var(--orange);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:var(--cream)}
+.toc__list a[aria-current="true"] .toc__num{border-color:var(--ink)}
+.toc__text{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:4px}
+
+/* Phones & tablets: TOC is a slide-in panel (HTML popover, opens without JS) */
+.toc[popover]{position:fixed;inset:0 auto 0 0;margin:0;border:0;padding:24px 18px;width:min(92vw,420px);height:100%;max-height:none;background:var(--cream);overflow-y:auto;box-shadow:8px 0 32px rgba(62,62,62,0.35)}
+.toc[popover]:not(:popover-open){display:none}
+.toc:popover-open{display:block;animation:slidein .3s cubic-bezier(.2,.7,.2,1) both}
+.toc::backdrop{background:rgba(62,62,62,0.5)}
+
+/* Phone reading dock */
+.reader-dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;display:flex;align-items:center;gap:10px;padding:8px;border-radius:999px;background:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.reader-dock[hidden]{display:none}
+.reader-dock button{min-height:48px;border:0;border-radius:999px;font-weight:700;font-size:18px}
+.reader-dock [data-dock]{flex:0 0 56px;background:var(--orange)}
+.reader-dock [data-dock]:disabled{opacity:.35;cursor:default}
+.reader-dock__toc{flex:1 1 auto;min-width:0;background:var(--cream);font-size:16px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+
+/* ---------- Book mode (JS on): one page at a time ---------- */
+.book-js .page{display:none}
+.book-js .page.is-active{display:block;animation:fade .45s ease both}
+
+/* ---------- Reading mode (button in the tools bar; needs JS) ---------- */
+.read-mode-btn,.read-themes{display:none}
+.book-js .read-mode-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);font-weight:700;font-size:16px;white-space:nowrap}
+.read-mode-btn > span{display:inline-flex;align-items:center;gap:8px}
+.read-mode-btn__on{display:none !important}
+.read-theme{width:38px;height:38px;padding:0;border-radius:50%;border:2px solid currentColor;font-weight:700;font-size:16px;line-height:1;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.read-theme--light{background:#FFFDF8}
+.read-theme--sepia{background:#F1E2C6;color:#4B3A28}
+.read-theme--night{background:#221F1C;color:#E6DDCF;border-color:#221F1C}
+.read-theme[aria-pressed="true"]{box-shadow:0 0 0 3px var(--orange)}
+
+/* Colours per theme - used only while reading mode is on */
+html[data-read-theme="light"]{--rm-bg:#F1E8DA;--rm-page:#FFFDF8;--rm-text:#3E3E3E;--rm-soft:#F6F0E6;--rm-band:#3E3E3E;--rm-band-text:#F6F0E6;--rm-line:rgba(62,62,62,0.14)}
+html[data-read-theme="sepia"]{--rm-bg:#E6D7BC;--rm-page:#F4E8D2;--rm-text:#4B3A28;--rm-soft:#ECDDC2;--rm-band:#5A4632;--rm-band-text:#F4E8D2;--rm-line:rgba(75,58,40,0.18)}
+html[data-read-theme="night"]{--rm-bg:#161412;--rm-page:#221F1C;--rm-text:#E6DDCF;--rm-soft:#2E2A26;--rm-band:#38322C;--rm-band-text:#F0E7DA;--rm-line:rgba(255,255,255,0.12)}
+
+html.reading-mode{scroll-padding-top:84px}
+.reading-mode body{background:var(--rm-bg);color:var(--rm-text)}
+.reading-mode .site-top,
+.reading-mode .book-hero,
+.reading-mode .footer{display:none}
+.reading-mode .reader{min-height:100vh;border-top:0;background:var(--rm-bg);padding:14px 0 64px}
+.reading-mode .reader__grid{grid-template-columns:minmax(0,1fr)}
+.reading-mode .reader__main{margin:0 auto;max-width:720px;gap:22px}
+
+/* tools bar: sticks to the top while reading */
+.reading-mode .reader__bar{position:sticky;top:10px;z-index:10;background:var(--rm-page);border-color:var(--rm-line);color:var(--rm-text);box-shadow:0 6px 20px rgba(0,0,0,0.12)}
+.reading-mode .read-themes{display:flex;gap:8px}
+.reading-mode .reader__progress{flex-basis:110px}
+.reading-mode .read-mode-btn{background:transparent;color:var(--rm-text);border-color:currentColor}
+.reading-mode .read-mode-btn__off{display:none !important}
+.reading-mode .read-mode-btn__on{display:inline-flex !important}
+.reading-mode .font-tools button{border-color:currentColor;color:var(--rm-text)}
+.reading-mode .reader__track{background:var(--rm-line)}
+
+/* the page itself: calm, no stacked-paper edges */
+.reading-mode .page{background:var(--rm-page);color:var(--rm-text);border:0;border-left:4px solid var(--orange);border-radius:6px 18px 18px 6px;box-shadow:0 2px 14px rgba(0,0,0,0.08)}
+.reading-mode .page__body{line-height:2.1}
+.reading-mode .page__head{border-bottom-color:var(--rm-line)}
+.reading-mode .page__question{background:var(--rm-band);color:var(--rm-band-text)}
+.reading-mode .page__verse{background:var(--rm-soft);color:inherit;opacity:.9}
+.reading-mode .answer-label{color:var(--ink)}
+.reading-mode .page__link{background:var(--rm-page);color:var(--rm-text);border-color:var(--rm-line)}
+.reading-mode .page__link--next{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.reading-mode .page__link--empty{background:none}
+
+/* table of contents: a slide-in panel on every screen size while reading */
+.reading-mode .toc[popover]{background:var(--rm-page);color:var(--rm-text)}
+.reading-mode .toc__num{background:var(--rm-soft)}
+.reading-mode .toc__list a[aria-current="true"]{color:var(--ink)}
+.reading-mode .reader-dock{background:var(--rm-band)}
+.reading-mode .reader-dock__toc{background:var(--rm-page);color:var(--rm-text)}
+
+/* ---------- Wide screens: TOC becomes a sticky sidebar ---------- */
+@media (min-width:1024px){
+  .reader__grid{grid-template-columns:300px minmax(0,1fr)}
+  .toc[popover],
+  .toc[popover]:not(:popover-open){display:block;position:sticky;inset:auto;top:136px;width:auto;height:auto;max-height:calc(100vh - 156px);padding:18px 12px 18px 16px;border-radius:24px;border:2px solid var(--orange);box-shadow:var(--shadow-sm);overflow-y:auto;animation:none}
+  .toc__close,.toc-toggle{display:none}
+  .reader__main{margin:0}
+  .reader-dock{display:none !important}
+
+  /* reading mode: no sidebar, the TOC opens as a panel from the button */
+  .reading-mode .toc[popover]{position:fixed;inset:0 auto 0 0;width:min(92vw,420px);height:100%;max-height:none;margin:0;padding:24px 18px;border:0;border-radius:0;box-shadow:8px 0 32px rgba(0,0,0,0.35)}
+  .reading-mode .toc[popover]:not(:popover-open){display:none}
+  .reading-mode .toc:popover-open{animation:slidein .3s cubic-bezier(.2,.7,.2,1) both}
+  .reading-mode .toc-toggle{display:inline-flex}
+  .reading-mode .toc__close{display:flex}
+  .reading-mode .reader__main{margin:0 auto}
+}
+
+/* Reading mode, clean page: no bar or note above the text. The tools bar opens as a panel from the
+   corner button; the corner buttons fade out while scrolling down and come back on scrolling up. */
+.rm-float{display:none}
+.reading-mode .rm-float{display:flex;gap:8px;position:fixed;top:12px;right:12px;z-index:40;transition:opacity .25s ease,transform .25s ease}
+.reading-mode .rm-float--hidden:not(.rm-float--open){opacity:0;transform:translateY(-14px);pointer-events:none}
+.rm-float__btn{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--rm-line);background:var(--rm-page);color:var(--rm-text);box-shadow:0 3px 12px rgba(0,0,0,0.14);opacity:.9}
+.rm-float__btn:hover,.rm-float__btn[aria-expanded="true"]{opacity:1;border-color:var(--orange)}
+.rm-float__btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+html.reading-mode .reader__bar,html.reading-mode .reader__note{display:none}
+html.reading-mode.rm-tools-open .reader__bar{display:flex;position:fixed;top:62px;right:12px;left:auto;z-index:40;width:max-content;max-width:calc(100vw - 24px);border-radius:24px}
+html.reading-mode .reader{padding-top:66px}   /* the page starts below the corner buttons */
+
+/* ---------- Reading mode as an open book: two leaves side by side (js/book.js; satya-sandesh.php) ----------
+   On a book whose reader has data-spread, reading mode shows the page as an open book.
+   .page__flow is the window onto the text; .page__cols lays the text in columns (one per leaf)
+   that slide sideways behind it, two leaves at a time (one on narrow upright screens).
+   A leaf is turned by swiping it: .leaf-turn is the turning leaf (front and back faces),
+   .leaf-under the leaf uncovered beneath it; each face shows a copy of its leaf's text in a .leaf-win. */
+.book-spread{--leaf-pad:clamp(22px,3.6vw,52px)}
+html.book-spread{scroll-padding-top:0;overflow:hidden}   /* the book fits the screen: nothing to scroll */
+/* the corner buttons stand in a column beside the book, so the book can start near the top */
+.book-spread{--rm-side:66px}   /* room kept on each side of the book for them */
+html.book-spread .reader{min-height:0;padding:20px 0 40px}   /* html: wins over the phone dock's padding below; room under the book */
+.book-spread .reader__main{max-width:min(1240px,calc(100vw - 2 * var(--rm-side)))}
+.book-spread .rm-float{flex-direction:column}
+html.book-spread.rm-tools-open .reader__bar{top:12px;right:calc(var(--rm-side) - 4px);max-width:calc(100vw - var(--rm-side) - 16px)}
+.book-spread .reader-dock{display:none !important}
+.book-spread .page__nav{display:none}
+.book-spread .page.is-active{
+  display:flex;flex-direction:column;height:calc(100vh - 60px);height:calc(100dvh - 60px);min-height:280px;
+  padding:clamp(24px,3.4vw,44px) var(--leaf-pad) 48px;border:0;border-radius:8px;animation:none;
+  touch-action:pinch-zoom;-webkit-user-select:none;user-select:none;cursor:grab;
+  /* the spine: a soft fold down the middle; the outer edges darken a little, like paper curving */
+  background-color:var(--rm-page);
+  background-image:linear-gradient(90deg,rgba(0,0,0,0) calc(50% - 56px),rgba(0,0,0,.045) calc(50% - 18px),rgba(0,0,0,.15) 50%,rgba(0,0,0,.045) calc(50% + 18px),rgba(0,0,0,0) calc(50% + 56px)),
+                   linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 5%,rgba(0,0,0,0) 95%,rgba(0,0,0,.07));
+  /* stacked leaves under the book, on both sides */
+  box-shadow:-3px 3px 0 -1px var(--rm-page),-4px 4px 0 -1px var(--rm-line),3px 3px 0 -1px var(--rm-page),4px 4px 0 -1px var(--rm-line),
+             -7px 7px 0 -2px var(--rm-page),-8px 8px 0 -2px var(--rm-line),7px 7px 0 -2px var(--rm-page),8px 8px 0 -2px var(--rm-line),
+             0 22px 48px rgba(0,0,0,.22)}
+.book-spread .page.is-active.is-dragging{cursor:grabbing}
+/* opening from the cover: the book's shadow comes in once it lies open */
+.book-spread .page.is-active{transition:box-shadow .6s ease}
+.book-spread .page.is-active.cover-opening{box-shadow:none}
+.cover-mask{position:absolute;left:0;top:0;bottom:0;width:50%;z-index:2;background:var(--rm-bg);pointer-events:none}
+.cover-face .book-cover__image{box-shadow:0 6px 18px rgba(62,62,62,0.22)}
+.book-spread--single .page.is-active{overflow:hidden;max-width:640px;width:100%;margin:0 auto;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 7%,rgba(0,0,0,0) 96%,rgba(0,0,0,.04))}
+.book-spread .page__flow{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+.book-spread .page__cols{height:100%;column-count:2;column-gap:calc(var(--leaf-pad) * 2);column-fill:auto}
+.book-spread--single .page__cols{column-count:1}
+.book-spread .page__body{display:block}
+.book-spread .page__body > * + *{margin-top:1.1em}
+/* no running head and no lamp at the end of a message: the foot of each leaf names the message */
+.book-spread .page__head,.book-spread .page__ornament{display:none}
+.book-spread .page__msg-title,.book-spread .page__intro-title,.book-spread .page__question,.book-spread .page__ornament{break-inside:avoid}
+.book-spread .page__body p{orphans:2;widows:2}
+.book-spread .page__verse{break-inside:avoid}
+.book-spread .page__sutra-no,.book-spread .answer-label{break-after:avoid}
+.book-spread .page__ornament{margin:22px 0 0}
+
+/* page numbers at the foot of each leaf */
+.spread-folio{display:none}
+/* each leaf's foot, centred under it: the message and the page number */
+.book-spread .spread-folio{display:flex;position:absolute;left:0;right:0;bottom:14px;font-weight:600;font-size:14px;opacity:.55;pointer-events:none}
+.book-spread .spread-folio > span{flex:1 1 50%;text-align:center}
+.book-spread--single .spread-folio > [data-folio-r]{display:none}
+
+/* ---- turning a leaf ---- */
+.leaf-measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
+.leaf-turn,.leaf-under{position:absolute;top:0;bottom:0;z-index:3;pointer-events:none}
+.leaf-turn{width:50%;transform-style:preserve-3d;will-change:transform;
+  box-shadow:0 0 calc(var(--lift,0) * 44px) rgba(0,0,0,calc(var(--lift,0) * .3))}
+.leaf-turn--r{left:50%;transform-origin:0 50%}   /* a right leaf turns over the spine to the left */
+.leaf-turn--l{left:0;transform-origin:100% 50%}  /* a left leaf turns back over the spine to the right */
+.leaf-turn--single{left:0;width:100%;transform-origin:0 50%}   /* one leaf: the spine is its left edge */
+.leaf-under{z-index:2}
+.leaf-under.leaf-face--r{left:50%;width:50%}
+.leaf-under.leaf-face--l{left:0;width:50%}
+.leaf-under.leaf-face--single{left:0;width:100%}
+
+.leaf-face{position:absolute;inset:0;overflow:hidden;background-color:var(--rm-page);color:var(--rm-text);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.leaf-turn > .leaf-face{border-radius:inherit}
+.leaf-back{transform:rotateY(180deg)}
+/* the same spine fold and paper curve as the open book, on each side of a face */
+.leaf-face--l{background-image:linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 10%,rgba(0,0,0,0) calc(100% - 56px),rgba(0,0,0,.045) calc(100% - 18px),rgba(0,0,0,.15))}
+.leaf-face--r{background-image:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0) 10%,rgba(0,0,0,0) calc(100% - 56px),rgba(0,0,0,.045) calc(100% - 18px),rgba(0,0,0,.15))}
+.leaf-face--single{background-image:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 7%,rgba(0,0,0,0) 96%,rgba(0,0,0,.04))}
+/* light and shade as the leaf lifts and turns */
+.leaf-face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0}
+.leaf-front::after{opacity:var(--front-shade,0)}
+.leaf-back::after{opacity:var(--back-shade,0)}
+.leaf-turn--r .leaf-front::after,.leaf-turn--single .leaf-front::after{background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.leaf-turn--l .leaf-front::after{background:linear-gradient(270deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.leaf-back::after{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
+.leaf-turn--l .leaf-back::after{background:linear-gradient(270deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
+.leaf-under::after{opacity:var(--under-shade,0)}
+.leaf-under.leaf-face--r::after,.leaf-under.leaf-face--single::after{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0) 45%)}
+.leaf-under.leaf-face--l::after{background:linear-gradient(270deg,rgba(0,0,0,.6),rgba(0,0,0,0) 45%)}
+
+.leaf-win{position:absolute;overflow:hidden}
+.leaf-no{position:absolute;left:0;right:0;bottom:14px;font-weight:600;font-size:14px;opacity:.55;text-align:center}
+
+/* ---- folded corners: a sign that the leaf can be turned (tap one to turn it) ---- */
+.leaf-curl,.spread-hint{display:none}
+.book-spread .leaf-curl{display:block;position:absolute;bottom:0;z-index:4;width:var(--curl);height:var(--curl);padding:0;border:0;background:none;cursor:pointer;
+  --curl:38px;transition:width .28s ease,height .28s ease,opacity .2s ease;-webkit-tap-highlight-color:transparent}
+.book-spread .leaf-curl[hidden]{display:none}
+html.book-spread--single .leaf-curl--prev{display:none}   /* one leaf: only the corner it turns by */
+.leaf-curl--next{right:0;border-bottom-right-radius:8px}
+.leaf-curl--prev{left:0;transform:scaleX(-1)}   /* the same corner, mirrored */
+/* beyond the fold: the next leaf, in the shadow of the flap */
+.leaf-curl::before{content:"";position:absolute;inset:0;clip-path:polygon(100% 0,100% 100%,0 100%);border-radius:inherit;
+  background:linear-gradient(315deg,var(--rm-page) 10%,color-mix(in srgb,var(--rm-page) 78%,#000) 50%)}
+/* the flap: the corner of this leaf, folded over */
+.leaf-curl__flap{position:absolute;inset:0;filter:drop-shadow(-3px -2px 4px rgba(0,0,0,.26))}
+.leaf-curl__flap::before{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,0 100%);
+  background:linear-gradient(135deg,var(--rm-page) 0%,color-mix(in srgb,var(--rm-page) 93%,#000) 34%,color-mix(in srgb,var(--rm-page) 80%,#000) 47%,var(--rm-soft) 50%)}
+.book-spread .leaf-curl:hover,.book-spread .leaf-curl:focus-visible{--curl:64px}
+.book-spread .leaf-curl:focus-visible{outline:none}
+.book-spread .leaf-curl--next{animation:curl-nudge 1.6s ease-in-out 2.4s 2}
+@keyframes curl-nudge{0%,100%{width:var(--curl);height:var(--curl)}50%{width:calc(var(--curl) + 16px);height:calc(var(--curl) + 16px)}}
+.spread-turning .leaf-curl{opacity:0;pointer-events:none}
+
+/* how to turn a leaf: shown the first few times the book is opened */
+.book-spread .spread-hint{display:flex;align-items:center;justify-content:center;gap:10px;position:absolute;left:50%;bottom:52px;z-index:5;
+  width:max-content;max-width:calc(100% - 40px);padding:9px 18px;border-radius:999px;text-align:center;
+  background:var(--rm-band);color:var(--rm-band-text);font-size:14px;line-height:1.35;box-shadow:0 8px 22px rgba(0,0,0,.22);
+  opacity:0;transform:translate(-50%,10px);pointer-events:none}
+.spread-hint.is-shown{animation:hint-show 4.6s ease forwards}
+.spread-hint__arrow{font-weight:700;opacity:.75}
+@keyframes hint-show{0%{opacity:0;transform:translate(-50%,10px)}10%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.book-spread .leaf-curl--next{animation:none}}
+
+@media (max-height:520px){   /* phones held sideways: as much room as possible for the text */
+  .book-spread{--rm-side:52px}
+  html.book-spread .reader{padding:10px 0 20px}
+  .book-spread .page.is-active{height:calc(100vh - 30px);height:calc(100dvh - 30px);min-height:0;padding-top:18px;padding-bottom:36px}
+  .book-spread .spread-folio,.leaf-no{bottom:10px}
+  .book-spread .spread-hint{bottom:40px}
+  .book-spread .rm-float{top:10px;right:8px;gap:6px}
+  .book-spread .rm-float__btn{width:36px;height:36px}
+  .book-spread .leaf-curl{--curl:30px}
+  html.book-spread.rm-tools-open .reader__bar{top:10px}
+}
+@media (max-width:600px){
+  /* narrow upright phones: every bit of width goes to the text, so the buttons stay above the book */
+  html.book-spread .reader{padding:60px 0 32px}
+  .book-spread{--leaf-pad:18px}
+  .book-spread .reader__main{max-width:none}
+  .book-spread .rm-float{flex-direction:row}
+  html.book-spread.rm-tools-open .reader__bar{top:62px;right:12px;max-width:calc(100vw - 24px)}
+  .book-spread .page.is-active{height:calc(100vh - 92px);height:calc(100dvh - 92px)}
+  .book-spread .leaf-curl{--curl:30px}
+}
+
+/* ---------- Tablets & phones ---------- */
+@media (min-width:768px){
+  .page__body p{text-align:justify}
+}
+@media (max-width:1023px){
+  .book-js .reader{padding-bottom:110px}   /* room for the dock */
+  /* phones: the tools bar is two rows, so it scrolls away; the dock keeps prev / next / contents */
+  .reading-mode .reader__bar{position:static}
+  html.reading-mode{scroll-padding-top:16px}
+}
+@media (max-width:600px){
+  :root{--read-size:19px}
+  .reader{padding-top:36px}
+  .reader__bar{border-radius:22px}
+  .page{border-left-width:6px;border-radius:8px 18px 18px 8px}
+  .page__question{flex-direction:column;gap:10px;padding:16px}
+  .page__q-mark{min-width:38px;height:36px;padding:0 14px;font-size:17px}
+  .page__nav{grid-template-columns:1fr}
+  .page__link--empty{display:none}
+  .book-cover{width:min(78%,300px)}
+  .book-cover--image{width:min(70%,260px)}
+}
+
+/* ---------- Each book's own background, taken from its PDF ----------
+   assets/images/books/<name>-hero.jpg stands behind the title; <name>-page.jpg lies at the foot of every page.
+   Both are already faded; "multiply" lets the page colour (light or sepia) come through. Night: plain page. */
+.book-shabd{--bk-hero:url(../assets/images/books/shabd-hero.jpg);--bk-page:url(../assets/images/books/shabd-page.jpg)}
+.book-sutra{--bk-hero:url(../assets/images/books/sutra-hero.jpg);--bk-page:url(../assets/images/books/sutra-page.jpg)}
+.book-vani{--bk-hero:url(../assets/images/books/vani-hero.jpg);--bk-page:url(../assets/images/books/vani-page.jpg)}
+.book-sandesh{--bk-hero:url(../assets/images/books/sandesh-hero.jpg);--bk-page:url(../assets/images/books/sandesh-page.jpg)}
+html[data-read-theme="night"].reading-mode body{--bk-page:none}
+.book-hero{background:linear-gradient(90deg,rgba(246,240,230,.72),rgba(246,240,230,.3) 60%,rgba(246,240,230,.12)),var(--bk-hero,none) center bottom/cover no-repeat}
+.book-hero .hero__sun{display:none}
+.page{background-image:var(--bk-page,none);background-repeat:no-repeat;background-position:center bottom;background-size:100% auto;background-blend-mode:multiply}
+.reading-mode .page{background-image:var(--bk-page,none);background-repeat:no-repeat;background-position:center bottom;background-size:100% auto}
+/* open book: the picture lies at the foot of each leaf, under the fold's shadow */
+.book-spread .page.is-active{
+  background-image:linear-gradient(90deg,rgba(0,0,0,0) calc(50% - 56px),rgba(0,0,0,.045) calc(50% - 18px),rgba(0,0,0,.15) 50%,rgba(0,0,0,.045) calc(50% + 18px),rgba(0,0,0,0) calc(50% + 56px)),
+                   linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 5%,rgba(0,0,0,0) 95%,rgba(0,0,0,.07)),
+                   var(--bk-page,none),var(--bk-page,none);
+  background-size:auto,auto,50% auto,50% auto;background-position:0 0,0 0,left bottom,right bottom;background-repeat:no-repeat;background-blend-mode:normal,normal,multiply,multiply}
+.book-spread--single .page.is-active{
+  background-image:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 7%,rgba(0,0,0,0) 96%,rgba(0,0,0,.04)),var(--bk-page,none);
+  background-size:auto,100% auto;background-position:0 0,center bottom;background-blend-mode:normal,multiply}
+.leaf-face{background-size:auto,100% auto;background-position:0 0,center bottom;background-repeat:no-repeat;background-blend-mode:normal,multiply}
+.leaf-face--l{background-image:linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 10%,rgba(0,0,0,0) calc(100% - 56px),rgba(0,0,0,.045) calc(100% - 18px),rgba(0,0,0,.15)),var(--bk-page,none)}
+.leaf-face--r{background-image:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0) 10%,rgba(0,0,0,0) calc(100% - 56px),rgba(0,0,0,.045) calc(100% - 18px),rgba(0,0,0,.15)),var(--bk-page,none)}
+.leaf-face--single{background-image:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 7%,rgba(0,0,0,0) 96%,rgba(0,0,0,.04)),var(--bk-page,none)}
+
+@media print{
+  .site-top,.reader__bar,.toc,.reader-dock,.footer,.drawer__panel,.page__nav,.book-hero{display:none !important}
+  .book-js .page{display:block !important}
+  .page{box-shadow:none;border:0;break-after:page;background-image:none}
+}

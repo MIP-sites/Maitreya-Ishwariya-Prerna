@@ -1,0 +1,189 @@
+/* =========================================================
+   Phones only: every page links this file last, with media="(max-width:600px)",
+   so nothing here can change the tablet or desktop view.
+   Same colours, fonts and shapes as css/style.css; larger text, tighter layout, thumb-size targets.
+   ========================================================= */
+
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{font-size:19px}
+a,button,summary{-webkit-tap-highlight-color:rgba(250,156,24,.22)}
+.container{padding-left:18px;padding-right:18px}
+
+/* ---------- Header: once scrolled the bar is slimmer; the name keeps its full size ---------- */
+.site-top.is-compact{--logo:50px;--row:74px;--shrink:38px}
+.site-top:not(.is-compact) .brand__tagline{display:block;font-size:clamp(14px,4.3vw,18px);line-height:1.35;white-space:nowrap}   /* under the name, as on desktop; steps aside once scrolled */
+.brand__text{gap:2px}
+.site-top:not(.is-compact) .brand__text{padding-top:8px}   /* the marks above the letters need room from the top edge */
+
+/* ---------- Bottom bar (js/main.js): the main pages, always under the thumb ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:18;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px;background:#fff;border-top:3px solid var(--orange);box-shadow:0 -4px 16px rgba(62,62,62,.14)}
+.tabbar a{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:clamp(13px,3.8vw,15px);font-weight:600;line-height:1.3;white-space:nowrap;border-radius:14px}
+.tabbar__icon{width:52px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background .2s ease}
+.tabbar a[aria-current="page"]{font-weight:700}
+.tabbar a[aria-current="page"] .tabbar__icon{background:var(--orange)}
+.has-tabbar .footer{padding-bottom:73px}   /* the footer ends above the bar */
+
+/* ---------- Hero: title and text come up into the first screen ---------- */
+.hero__inner,.page-hero .hero__inner{padding:24px 18px 40px;gap:26px}
+.page-hero .hero__inner{padding-top:22px}
+.hero__text{flex-basis:100%;gap:18px}
+.hero-media{flex-basis:100%}
+.portrait{max-width:min(80vw,310px);padding:0 16px 16px 0}
+.portrait__offset{left:16px;top:16px}
+.photo-card{padding:0 14px 14px 0}
+.photo-card__offset{left:14px;top:14px;border-radius:26px}
+.photo-card__frame{border-radius:26px}
+.hero__tag{font-size:18px;padding:5px 16px}
+.hero__title,.page-hero .hero__title{font-size:clamp(42px,13.5vw,58px);line-height:1.15}
+.page-hero--text .hero__title{font-size:clamp(36px,11vw,48px);overflow-wrap:break-word}
+.hero__quote-block{padding-left:16px;gap:10px}
+.hero__quote{font-size:19px;line-height:1.85}
+.hero__sign{font-size:19px}
+.page-hero .hero__lead,.book-hero .hero__lead{font-size:20px;line-height:1.75}
+.breadcrumb{font-size:17px;gap:2px 8px}
+.breadcrumb a{padding:6px 0}
+
+/* Buttons share the row and fill it: easy to hit, tidy edges */
+.hero__cta{gap:12px}
+.hero__cta .btn{flex:1 1 auto;justify-content:center;padding:0 18px;font-size:19px}
+.gallery__head .btn{width:100%;justify-content:center;min-height:56px;font-size:19px}
+
+/* ---------- Section headings and spacing ---------- */
+.eyebrow{font-size:17px}
+.section-title,.pillars__head h2,.quicklinks h2{font-size:clamp(28px,8.4vw,34px);line-height:1.3}
+.prose-section{padding-top:52px;padding-bottom:52px}
+.prose-grid{gap:20px}
+.prose-grid__head,.prose-grid__body{flex-basis:100%}
+.prose-grid__body{gap:20px}
+.prose-grid__body p{font-size:20px;line-height:1.85}
+.callout{padding:20px 20px 20px 26px;font-size:20px}
+.callout small{font-size:18px}
+.letters__note.letters__note{font-size:17px !important;margin-top:-6px}
+
+/* ---------- Four pillars: 2 x 2, with the message close below ---------- */
+.pillars__inner{padding-top:48px;padding-bottom:52px;gap:24px}
+.pillars__head{gap:8px}
+.pillars__head p{line-height:1.6;text-wrap:balance}
+.pillar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pillar{padding:18px 8px 14px;gap:10px;border-radius:24px}
+.pillar .medal{max-width:108px}
+.pillar__name{font-size:clamp(19px,5.6vw,22px)}
+.pillar-panel{padding:24px 22px;gap:20px;border-radius:26px;scroll-margin:90px 0 90px}
+.pillar-panel__body{flex-basis:100%;gap:8px}
+.pillar-panel__en{font-size:17px}
+.pillar-panel p{font-size:21px;line-height:1.7}
+.pillar-panel .btn{flex:1 1 100%;justify-content:center}
+
+/* ---------- Literature: slim rows, the arrow at the right ---------- */
+.literature{padding-top:52px;padding-bottom:0;gap:22px}
+.literature .card-grid{gap:14px}
+.book{flex:1 1 100%;flex-direction:row;align-items:center;gap:14px;padding:18px 16px 18px 20px;border-radius:22px}
+.book > div{flex:1 1 auto;min-width:0}
+.book h3{font-size:22px}
+.book p{margin-top:4px;font-size:18px;line-height:1.55}
+.book__foot{flex:none;flex-direction:column-reverse;gap:2px;font-size:16px;line-height:1.4}
+
+/* ---------- Gallery ---------- */
+.gallery{padding-top:56px;padding-bottom:0;gap:24px}
+.gallery__head{gap:18px}
+.gallery__head > div{gap:8px}
+.gallery-page,.invites-page{padding-bottom:56px}
+.ggrid{gap:8px}
+.gtile a{border-radius:12px}
+.ggrid--home .gtile--main a{border-radius:18px}
+.lightbox button{width:56px;height:56px}
+.lightbox__count{font-size:17px}
+
+/* ---------- Discover more: four tiles, 2 x 2, like the pillars ---------- */
+.quicklinks{padding-top:52px;padding-bottom:56px;gap:22px}
+.quicklinks .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.quicklinks .qlink{flex-direction:column;justify-content:flex-start;gap:10px;padding:20px 10px 16px;text-align:center}
+.quicklinks .qlink:last-child:nth-child(odd){grid-column:1 / -1}
+.qlink__text strong{font-size:20px}
+.qlink__text > span{font-size:17px;line-height:1.45}
+
+/* ---------- Quotes ---------- */
+.quotes{margin-top:56px}
+.quotes__inner{padding:44px 18px 40px;gap:20px}
+.quote{min-height:0;gap:14px}
+.quote p,.feature-quote .quote p{font-size:20px;line-height:1.8;text-wrap:pretty}
+.round-btn{width:54px;height:54px}
+.quote-nav{gap:10px}
+.dot{flex:1 1 0;max-width:32px;min-width:0;height:44px}
+.quotes__inner > .quote-nav{flex-wrap:wrap;justify-content:center;align-self:stretch;gap:4px 24px}   /* ten dots in a row of their own, the two arrows below */
+[data-quote-dots]{flex:0 0 100%;order:-1;justify-content:center;gap:0}
+.dot[aria-current="true"] span{width:22px}
+.quote--long p{font-size:19px;line-height:1.75}
+
+/* ---------- About / Maitreya: value chips ---------- */
+.values{gap:12px}
+.value{flex-basis:100%;padding:14px 16px;font-size:20px}
+
+/* ---------- Contact, legal pages ---------- */
+.contact-page__head{margin:30px 0 12px}
+.contact-grid{gap:14px}
+.contact-grid .qlink{padding:18px 16px;gap:14px}
+.contact-grid--email .qlink__text strong{font-size:clamp(16px,4.9vw,20px)}
+.contact-phone strong{font-size:20px}
+.contact-phone .contact-phone__number{font-size:19px;color:var(--orange-text)}
+.contact-address .contact-address__map{font-size:17px}
+.legal-page{padding-bottom:56px}
+.legal__item h2{font-size:23px}
+.legal__item p,.legal__item ul{font-size:19px;line-height:1.75}
+
+/* ---------- Upcoming event ---------- */
+.invites-head{margin-bottom:22px}
+.invite__card{padding:28px 18px 22px}
+.invite__kicker{font-size:16px;color:var(--orange-text)}
+.invite__title{font-size:25px}
+.invite__date{font-size:18px}
+.invite__left{font-size:16px}
+.invite__desc{font-size:18px}
+.cal__month,.cal__year{font-size:16px}
+.cal__month::before{left:14px}
+.cal__month::after{right:14px}
+
+/* ---------- Audio (spiritual, education) ---------- */
+.aplayer__time{font-size:17px}
+.amini{left:12px;right:12px;bottom:12px;width:auto;max-width:none;transform:none}
+.amini__title{flex:1 1 auto}
+.has-tabbar .amini{bottom:83px}
+
+/* ---------- Video ---------- */
+.edu-video{padding-top:52px}
+.edu-video__play{min-height:48px;font-size:17px}
+
+/* ---------- Book pages ---------- */
+.book-hero .hero__inner{padding-bottom:44px}
+.book-hero__title.book-hero__title{font-size:clamp(36px,11.5vw,50px)}
+.book-meta li{font-size:18px}
+.page__label,.page__count{font-size:17px}
+.page__link-dir{font-size:17px}
+.page__link-title{font-size:20px}
+.toc__list a{font-size:18px;padding:12px 10px}
+.toc__num{font-size:16px}
+.reader-dock button{min-height:52px}
+.reader-dock__toc{font-size:18px !important}
+
+/* ---------- Footer: links in two even columns ---------- */
+.footer__inner{padding:22px 18px}
+.footer__bottom{flex-direction:column;gap:14px;font-size:16px}
+.footer__links{order:-1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.footer__links a:not(.to-top){min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(246,240,230,.55);font-size:17px;line-height:1.3}
+.footer__links a:not(.to-top):has([lang="en"]){padding:6px 8px;text-align:center;font-size:15px}   /* "Terms and Conditions" fits its button */
+.footer__links .lang-hi:not([lang]){font-size:17px}
+.footer__links .to-top{grid-column:1 / -1;justify-self:center;width:52px;height:52px;margin-top:4px}
+
+/* ---------- Side menu: larger text and rows ---------- */
+.drawer__list{font-size:20px;padding-inline:12px}
+.drawer__sub{font-size:18px;margin-left:26px}
+.drawer__sub a:not(.drawer__lead){min-height:52px}
+.drawer__close{width:52px;height:52px}
+
+@media (max-width:350px){   /* very small phones */
+  .site-top,.site-top.is-compact{--name:6.9vw}
+  .pillar__name{font-size:18px}
+  .quicklinks .qlink{padding-inline:6px}
+  .qlink__text strong{font-size:18px}
+}
+@media print{.tabbar{display:none}}

@@ -1,0 +1,69 @@
+/* मैत्रेय कथन and सत्य वचन (maitreya-kathan.html): one reading card per page of the owner's PDFs.
+   Without js/vachan.js every page is simply shown, one below the other. */
+.vachan{padding-top:72px;padding-bottom:88px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.vachan-band{background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(250,156,24,.16),transparent 72%),#FFF9F1;border-top:3px solid var(--orange)}
+.vachan .section-title{text-align:center}
+
+/* Number tabs with the date */
+.vachan__tabs{display:flex;gap:12px;width:100%;max-width:920px}
+.vachan__tabs a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;padding:8px 6px;border:2px solid var(--orange);border-radius:18px;background:#fff;color:var(--ink);text-decoration:none;text-align:center;transition:background-color .25s,transform .25s,box-shadow .25s}
+.vachan__tabs b{font-family:'Noto Serif Devanagari','Noto Serif',Georgia,serif;font-size:26px;line-height:1.2;font-weight:600}
+.vachan__tabs small{font-size:15px;line-height:1.3}
+.vachan__tabs a:hover{background:#FFE9C7;transform:translateY(-2px)}
+.vachan__tabs a[aria-selected="true"]{background:var(--orange);box-shadow:var(--shadow-sm)}
+
+/* The card */
+.vachan__card{position:relative;isolation:isolate;width:100%;max-width:920px;padding:44px clamp(24px,6vw,76px) 40px;border-radius:32px;border:2px solid var(--orange);box-shadow:var(--shadow-sm);overflow:hidden;background:#FFFDF8;touch-action:pan-y}
+.vachan__emblem{display:block;width:112px;height:112px;margin:0 auto 22px;border-radius:50%;box-shadow:0 10px 26px rgba(62,62,62,.24)}
+.vachan__page{display:flex;flex-direction:column;gap:22px;scroll-margin-top:24px}
+.vachan__page + .vachan__page{margin-top:64px}
+.vachan__card.is-ready .vachan__page + .vachan__page{margin-top:0}
+.vachan__page[hidden]{display:none}
+.vachan__card.is-ready .vachan__page{scroll-margin-top:290px}   /* a link to one page shows its tabs and symbol too */
+.vachan__page p{font-family:'Noto Serif Devanagari','Noto Serif',Georgia,serif;font-size:clamp(20px,2.1vw,23px);line-height:2;color:#33302C}
+.vachan__page .vachan__date{align-self:center;padding:4px 18px;border-radius:999px;background:#FFE9C7;font-size:17px;line-height:1.6;font-weight:600}
+.vachan__title{margin:-6px 0 6px;text-align:center;font-family:'Noto Serif Devanagari','Noto Serif',Georgia,serif;font-weight:600;font-size:clamp(32px,4.6vw,48px);line-height:1.4}
+
+/* मैत्रेय कथन: saffron, white and green, and the torch */
+.vachan--kathan .vachan__card{background:radial-gradient(ellipse 75% 420px at 0 0,rgba(250,140,24,.42),transparent 100%),radial-gradient(ellipse 75% 400px at 100% 100%,rgba(70,140,40,.34),transparent 100%),#FFFDF8}
+.vachan--kathan .vachan__title{color:#B5170F}
+.vachan__flame{transform-box:fill-box;transform-origin:50% 100%;animation:vachan-flame 3.5s ease-in-out infinite}
+.vachan__glow{transform-box:fill-box;transform-origin:center;animation:vachan-glow 3.5s ease-in-out infinite}
+.vachan__glow--rays{animation-name:vachan-rays}
+/* सत्य वचन: morning light, doves, lotuses on still water */
+.vachan--satya .vachan__card{padding-bottom:0;background:radial-gradient(ellipse 60% 380px at 50% 0,#FFE9A8,transparent 100%),linear-gradient(#EAF3FA,#FFF6DC 300px,#FFF3CF)}
+.vachan--satya .vachan__title{color:#7A3A0E}
+.vachan--satya .vachan__page p:not(.vachan__date){text-align:center;text-wrap:pretty}
+.vachan__doves{position:absolute;z-index:-1;top:36px;right:7%;width:150px;height:80px;animation:vachan-float 7s ease-in-out infinite}
+.vachan__scene{display:block;width:calc(100% + 2 * clamp(24px,6vw,76px));height:170px;margin:26px calc(-1 * clamp(24px,6vw,76px)) 0}
+.vachan__water{animation:vachan-water 6s ease-in-out infinite}
+
+/* Previous / next */
+.vachan__nav{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:34px}
+.vachan__nav .round-btn{width:56px;height:56px}
+.vachan__nav .round-btn:disabled{opacity:.35;cursor:default}
+.vachan__count{min-width:64px;text-align:center;font-family:'Noto Serif Devanagari','Noto Serif',Georgia,serif;font-size:20px;font-weight:600}
+.vachan__page.is-in{animation:vachan-in .55s ease both}
+.vachan__page.is-in--back{animation-name:vachan-back}
+@keyframes vachan-in{from{opacity:0;transform:translateX(28px)}}
+@keyframes vachan-back{from{opacity:0;transform:translateX(-28px)}}
+@keyframes vachan-flame{0%,100%{transform:rotate(-1.5deg)}50%{transform:scale(.94,1.07) rotate(1.5deg)}}
+@keyframes vachan-glow{0%,100%{opacity:.14;transform:scale(.92)}50%{opacity:.3;transform:scale(1.06)}}
+@keyframes vachan-rays{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes vachan-float{0%,100%{transform:translate(0,0)}50%{transform:translate(-10px,-6px)}}
+@keyframes vachan-water{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+
+@media (max-width:600px){
+  .vachan{padding-top:44px;padding-bottom:56px;gap:22px}
+  .vachan__tabs{gap:8px}
+  .vachan__tabs a{min-height:54px;border-radius:14px}
+  .vachan__tabs small{display:none}   /* the date is on the card */
+  .vachan__card{padding:28px 20px 28px;border-radius:24px}
+  .vachan__emblem{width:92px;height:92px;margin-bottom:18px}
+  .vachan__page{gap:18px}
+  .vachan__page p{font-size:20px;line-height:1.9}
+  .vachan__title{font-size:clamp(27px,8.4vw,34px)}
+  .vachan__doves{width:86px;height:46px;top:26px;right:12px}
+  .vachan__scene{width:calc(100% + 40px);height:120px;margin:22px -20px 0}
+}
+@media (prefers-reduced-motion:reduce){.vachan *{animation:none!important;transition:none!important}}
